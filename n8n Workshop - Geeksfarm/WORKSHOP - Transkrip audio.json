@@ -1,0 +1,210 @@
+{
+  "name": "WORKSHOP - Transkrip audio",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Audio Video Meeting Plus Group",
+        "formDescription": "Upload Audio/Video Meeting Plus Group",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "file_upload",
+              "fieldType": "file",
+              "multipleFiles": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -600,
+        -80
+      ],
+      "id": "68a75c63-b43a-4e94-8be1-eb53475fbc09",
+      "name": "On form submission",
+      "webhookId": "f0459111-96b9-420f-876e-76ee71380166"
+    },
+    {
+      "parameters": {
+        "sourceType": "file",
+        "binaryPropertyName": "file_upload",
+        "model": "nova-2-general",
+        "options": {
+          "language": "id"
+        }
+      },
+      "type": "n8n-nodes-deepgram.deepgramTranscriber",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        -80
+      ],
+      "id": "582dd86c-b38c-41f9-a14c-1a0b4965ee96",
+      "name": "Deepgram Transcriber",
+      "credentials": {
+        "deepgramApi": {
+          "id": "MbrAszX5CE5yj2eV",
+          "name": "Deepgram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Buatlah rangkuman dari informasi berikut:  {{ $json.deepgramTranscription.results.channels[0].alternatives[0].transcript }}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        -80
+      ],
+      "id": "86ea475a-ee57-4da2-b330-8e094d4e1c59",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        140
+      ],
+      "id": "0c7027c2-9107-4896-92df-0b0bc717bedd",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LqHHuD37vbqhdxcM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"title\": \"Judul Meeting\",\n\t\"summary\": \"Rangkuman Meeting\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        140
+      ],
+      "id": "b601a713-1b1b-40c8-a534-0467539c2d62",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "content": "## Terima input dari user \n**Upload file** Audio atau Video Meeting"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -680,
+        -260
+      ],
+      "typeVersion": 1,
+      "id": "c9fdb106-488a-4285-934b-4641b470de7b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Transkrip video\n**Buat transkripsi** dari Audio atau Video Meeting yang diunggah",
+        "width": 200
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        -260
+      ],
+      "typeVersion": 1,
+      "id": "49a64e0a-74d0-4ded-a288-d3d0f4468f49",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Buat Summary\n**Buat rangkuman** dari Audio atau Video Meeting yang diunggah menggunakan model gpt-4o-mini"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -260
+      ],
+      "typeVersion": 1,
+      "id": "615cceba-8be1-43ba-9884-f3c29f179186",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Deepgram Transcriber",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deepgram Transcriber": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "baf98aef-e383-460b-9089-832d7bcf537c",
+  "meta": {
+    "instanceId": "3b47ae45b588a36209e0668459d46b44cf5cb0f1f074d3e1c451c1400275b413"
+  },
+  "id": "MLgw63LMJpbHwT9o",
+  "tags": []
+}

@@ -1,0 +1,313 @@
+{
+  "name": "WORKSHOP - Buat rangkuman Video dan simpan di Google Sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Upload Video",
+        "formDescription": "Upload Video yang ingin ditranskrip",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "file_upload",
+              "fieldType": "file",
+              "multipleFiles": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -660,
+        20
+      ],
+      "id": "9854236b-f0d4-4457-aa31-efac4f09c891",
+      "name": "On form submission",
+      "webhookId": "f0459111-96b9-420f-876e-76ee71380166"
+    },
+    {
+      "parameters": {
+        "sourceType": "file",
+        "binaryPropertyName": "file_upload",
+        "model": "nova-2-general",
+        "options": {
+          "language": "id"
+        }
+      },
+      "type": "n8n-nodes-deepgram.deepgramTranscriber",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        20
+      ],
+      "id": "47ee0025-3f39-4b4f-824d-db48d11238fc",
+      "name": "Deepgram Transcriber",
+      "credentials": {
+        "deepgramApi": {
+          "id": "MbrAszX5CE5yj2eV",
+          "name": "Deepgram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Terima input dari user \n**Upload file** Audio atau Video",
+        "height": 80,
+        "width": 280
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "fe69e580-8d54-4f28-8b93-6bb8e4f0e305",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Transkrip video\n**Buat transkripsi** dari Audio atau Video yang diunggah",
+        "height": 120,
+        "width": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -460,
+        -120
+      ],
+      "typeVersion": 1,
+      "id": "59318e37-e506-455b-9543-d9f774fab0d7",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Simpan data di Google Sheet\n**Buat transkripsi** dari Audio atau Video yang diunggah lalu simpan ke Google Sheet",
+        "width": 220
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        120,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "747569db-9556-4c08-8ea3-907f6ff2ec61",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Lakukan hasil analisis dan buat rangkuman dari transkrip video berikut: {{ $json.deepgramTranscription.results.channels[0].alternatives[0].transcript }}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -180,
+        20
+      ],
+      "id": "69c69f06-5240-4b9a-961d-c7feeb470931",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -180,
+        240
+      ],
+      "id": "1f5f698c-3a86-49dd-8af2-dad39dbbbd03",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LqHHuD37vbqhdxcM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"judul_video\": \"Judul yang menggambarkan isi video\",\n    \"transkrip_penyempurnaan\": \"Transkrip dengan Bahasa Indonesia yang baik dan benar tapi dengan bahasa yang sesuai dengan transkrip video sebelumnya\",\n\t\"rangkuman\": \"Berisi poin-poin penting video tersebut. Bisa dalam bentuk poin dan/atau urutan angka\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -20,
+        240
+      ],
+      "id": "3bf9efda-c058-4116-a22e-287b7e632799",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "content": "## Rangkum isi video\n**Buat rangkuman** dari transkrip Audio atau Video yang diunggah",
+        "height": 120,
+        "width": 280
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -120
+      ],
+      "typeVersion": 1,
+      "id": "43ca8fba-c193-4fe2-a406-d726960414ee",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NuOkOZxoI4HY-ivznTgZ1uy_7vEItAolQu6yCYCdow8",
+          "mode": "list",
+          "cachedResultName": "Tes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NuOkOZxoI4HY-ivznTgZ1uy_7vEItAolQu6yCYCdow8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NuOkOZxoI4HY-ivznTgZ1uy_7vEItAolQu6yCYCdow8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Waktu": "={{ $('Deepgram Transcriber').item.json.submittedAt }}",
+            "Judul Video": "={{ $json.output.judul_video }}",
+            "Rangkuman": "={{ $json.output.rangkuman }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Waktu",
+              "displayName": "Waktu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Judul Video",
+              "displayName": "Judul Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Rangkuman",
+              "displayName": "Rangkuman",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        180,
+        20
+      ],
+      "id": "b1543f05-915c-4575-8d1f-a9a7b8c4bac5",
+      "name": "Simpan rangkuman video ke Google Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E0xPL39ok48l5CoB",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Deepgram Transcriber",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deepgram Transcriber": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Simpan rangkuman video ke Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "83ce22f4-472b-424b-a757-9eae0d3a0fff",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b47ae45b588a36209e0668459d46b44cf5cb0f1f074d3e1c451c1400275b413"
+  },
+  "id": "q0LUl23kX5kn5OcO",
+  "tags": []
+}

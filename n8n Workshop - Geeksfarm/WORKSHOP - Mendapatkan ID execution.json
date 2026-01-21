@@ -1,0 +1,161 @@
+{
+  "name": "WORKSHOP - Mendapatkan ID execution",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        -60
+      ],
+      "id": "6a856a8e-0ded-4a22-a416-b5c26760b226",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48ceaf09-bae1-4898-b04b-c32e08522192",
+              "name": "current_execution_id",
+              "value": "={{$execution.id}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -20,
+        -60
+      ],
+      "id": "0b84d90a-cc94-435b-ae44-05924d2c2c27",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "resource": "execution",
+        "operation": "get",
+        "executionId": "={{ $json.current_execution_id }}",
+        "options": {
+          "activeWorkflows": true
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -60
+      ],
+      "id": "b821a58c-c982-48fd-82bd-c31808c9e99d",
+      "name": "Get an execution",
+      "credentials": {
+        "n8nApi": {
+          "id": "F0pOamKEFfdsAxHf",
+          "name": "n8n account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Hari apa ini?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -360,
+        -60
+      ],
+      "id": "3456c1f3-949f-4f24-866a-4c7b31faed81",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -340,
+        140
+      ],
+      "id": "32e51e73-59e7-4712-ae0e-c8c150fbbdbd",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LqHHuD37vbqhdxcM",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get an execution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e2db611e-62f2-4792-bf48-a0224ad05b49",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b47ae45b588a36209e0668459d46b44cf5cb0f1f074d3e1c451c1400275b413"
+  },
+  "id": "EPh3hDYUsGt7MRjm",
+  "tags": []
+}

@@ -1,0 +1,244 @@
+{
+  "name": "WORKSHOP - Proses data diri ke sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "inputDataFieldName": "tes",
+        "options": {}
+      },
+      "type": "n8n-nodes-tesseractjs.tesseractNode",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "id": "977c19ab-32c1-4d7f-930b-59dd60990701",
+      "name": "Tesseract"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"nama_perusahaan\":\"PT. ABC\",\n    \"nomor_npwp\": \"12345\",\n    \"alamat\": \"Jalan ABC 1\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        600,
+        220
+      ],
+      "id": "e76f0c11-7f39-4ce2-bf87-78c12a768e3b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        220
+      ],
+      "id": "b35c4a99-fc07-48ea-b17f-89ac8af869e0",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LqHHuD37vbqhdxcM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Tes",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "tes",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e515e514-7c10-4b83-a5b1-1812d8d42d48",
+      "name": "On form submission",
+      "webhookId": "de3231bf-b08c-46aa-b9a2-f0adc5ec32fc"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Proses data berikut:  {{ $json.text }}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "fb3342ec-9c68-49a3-8632-22d9c071da72",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1RxRqbJ7rPammKM3MoHaKP18T-bukFGCGpIiPMckmCgo",
+          "mode": "list",
+          "cachedResultName": "npwp",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RxRqbJ7rPammKM3MoHaKP18T-bukFGCGpIiPMckmCgo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RxRqbJ7rPammKM3MoHaKP18T-bukFGCGpIiPMckmCgo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nama": "={{ $json.output.nama_perusahaan }}",
+            "npwp": "={{ $json.output.nomor_npwp }}",
+            "alamat": "={{ $json.output.alamat }}"
+          },
+          "matchingColumns": [
+            "nama"
+          ],
+          "schema": [
+            {
+              "id": "nama",
+              "displayName": "nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "npwp",
+              "displayName": "npwp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "alamat",
+              "displayName": "alamat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        800,
+        0
+      ],
+      "id": "d07ebeb4-9422-486b-ad70-b61e39ff7466",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E0xPL39ok48l5CoB",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Tesseract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tesseract": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b000e4bf-0df5-495e-9551-f16751f8fd0c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b47ae45b588a36209e0668459d46b44cf5cb0f1f074d3e1c451c1400275b413"
+  },
+  "id": "QdwIZgT2WtIi17uT",
+  "tags": []
+}

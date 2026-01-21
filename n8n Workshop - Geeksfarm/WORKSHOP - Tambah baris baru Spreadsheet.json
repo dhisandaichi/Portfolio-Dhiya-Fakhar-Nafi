@@ -1,0 +1,128 @@
+{
+  "name": "WORKSHOP - Tambah baris baru Spreadsheet",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2e8331bd-e77f-479e-9fc2-509d2005e4fe",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1RxRqbJ7rPammKM3MoHaKP18T-bukFGCGpIiPMckmCgo",
+          "mode": "list",
+          "cachedResultName": "Jumlah token",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RxRqbJ7rPammKM3MoHaKP18T-bukFGCGpIiPMckmCgo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RxRqbJ7rPammKM3MoHaKP18T-bukFGCGpIiPMckmCgo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID Execution": "tes1",
+            "Token": "tes",
+            "Tanggal dan Waktu": "tes",
+            "Model yang digunakan": "tes"
+          },
+          "matchingColumns": [
+            "ID Execution"
+          ],
+          "schema": [
+            {
+              "id": "ID Execution",
+              "displayName": "ID Execution",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Token",
+              "displayName": "Token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tanggal dan Waktu",
+              "displayName": "Tanggal dan Waktu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Model yang digunakan",
+              "displayName": "Model yang digunakan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        220,
+        0
+      ],
+      "id": "2ef79bcf-4e73-4623-a025-bf3d4381755b",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E0xPL39ok48l5CoB",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8e0d7f7f-e81a-4fb6-9882-388783889c71",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b47ae45b588a36209e0668459d46b44cf5cb0f1f074d3e1c451c1400275b413"
+  },
+  "id": "BGAzwsXdZZ5LGQyA",
+  "tags": []
+}

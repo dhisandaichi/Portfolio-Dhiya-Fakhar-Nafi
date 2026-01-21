@@ -1,0 +1,65 @@
+{
+  "name": "WORKSHOP - WAHA Kirim pesan",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "=dhiya_wa",
+        "chatId": "=6285175194074@c.us",
+        "reply_to": "6285147648489@c.us",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-waha.WAHA",
+      "typeVersion": 202411,
+      "position": [
+        280,
+        0
+      ],
+      "id": "bc8686da-0680-4dae-9c1f-98b00fc6736f",
+      "name": "Send a text message",
+      "credentials": {
+        "wahaApi": {
+          "id": "ZolERJBSLOTmW2nc",
+          "name": "WAHA account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "06c3d191-c9b7-47e4-97ba-4002f33e6498",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9f0cad4f-e549-4e2d-9b6e-08a8882e2fcf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b47ae45b588a36209e0668459d46b44cf5cb0f1f074d3e1c451c1400275b413"
+  },
+  "id": "aJ0L4weltwtc2nj4",
+  "tags": []
+}
