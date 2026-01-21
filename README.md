@@ -67,7 +67,7 @@ class DhiyaFakharNafi:
 
 - 📍 **Event:** Google DevFest Jakarta 2025
 - 🎯 **Topic:** Exploring Google Opal for Productivity
-- 📊 **Presentation:** [View Slides](./Devfest%20Jakarta%202025%20Speaker/DevFest%20Jakarta%202025%20-%20Exploring%20Google%20Opal%20for%20Productivity.pptx)
+- 📊 **Presentation:** [View Slides](./Devfest%20Jakarta%202025%20Speaker/DevFest%20Jakarta%202025%20-%20Exploring%20Google%20Opal%20for%20Productivity.pdf)
 - 🏆 **Achievement:** Selected as speaker for one of Indonesia's largest developer conferences
 
 </details>
@@ -77,7 +77,7 @@ class DhiyaFakharNafi:
 <br>
 
 - 🐍 **Community:** Python Bandung Community  
-- 📊 **Presentation:** [View Slides](./Bandungpy%20Meetup/Bandungpy%20Meetup.pptx)
+- 📊 **Presentation:** [View Slides](./Bandungpy%20Meetup/Bandungpy%20Meetup.pdf)
 - 👥 **Impact:** Sharing knowledge with Python enthusiasts across Bandung
 
 </details>
@@ -111,7 +111,7 @@ class DhiyaFakharNafi:
 | 9️⃣ | 💬 **WhatsApp Automation** | WAHA Kirim Pesan |
 
 📂 **Workshop Resources:** [View All Materials](./n8n%20Workshop%20-%20Geeksfarm/)  
-� **Presentation:** [Workshop Slides](./n8n%20Workshop%20-%20Geeksfarm/Workshop%20n8n.pptx)
+� **Presentation:** [Workshop Slides](./n8n%20Workshop%20-%20Geeksfarm/Workshop%20n8n.pdf)
 
 </details>
 
@@ -120,7 +120,7 @@ class DhiyaFakharNafi:
 <br>
 
 - 🎯 **Topic:** Seminar AI & Automasi Integration
-- 📊 **Presentation:** [View Slides](./n8n%20Webinar%20-%20Geeksfarm/Seminar%20AI%20&%20Automasi.pptx)
+- 📊 **Presentation:** [View Slides](./n8n%20Webinar%20-%20Geeksfarm/Seminar%20AI%20&%20Automasi.pdf)
 - 🌟 **Focus:** Bridging AI capabilities with business automation
 
 </details>
@@ -246,8 +246,6 @@ class DhiyaFakharNafi:
 ### 🗄️ Tools & Platforms
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![Google Sheets](https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge&logo=google-sheets&logoColor=white)
-![WhatsApp API](https://img.shields.io/badge/WhatsApp_API-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
 </div>
 
@@ -301,10 +299,10 @@ class DhiyaFakharNafi:
 ### 💬 I'm always open to discussing new projects, creative ideas, or opportunities!
 
 <p>
-  <a href="mailto:your.email@example.com">
+  <a href="mailto:dhisandaichi@gmail.com">
     <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
   </a>
-  <a href="https://linkedin.com/in/yourprofile">
+  <a href="https://linkedin.com/in/dhisan-daichi">
     <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
 </p>
@@ -312,8 +310,6 @@ class DhiyaFakharNafi:
 </div>
 
 <div align="center">
-
-### ⭐ If you find my work interesting, please star this repository!
 
 <img src="https://raw.githubusercontent.com/BEPb/BEPb/output/github-contribution-grid-snake.svg" alt="Snake animation" />
 
