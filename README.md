@@ -186,6 +186,36 @@ class DhiyaFakharNafi:
   </tr>
 </table>
 
+### 🦅 YOLO26 Project
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="./Computer%20Vision%20Project/yolo26.gif" width="100%" alt="YOLO26 Detection"/>
+      <br />
+      <b>YOLO26 Detection</b>
+      <br />
+      <sub>Advanced high-performance object detection system</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./Computer%20Vision%20Project/yolo26_density.gif" width="100%" alt="Density Estimation"/>
+      <br />
+      <b>Density Estimation</b>
+      <br />
+      <sub>Real-time crowd and traffic density analysis</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./Computer%20Vision%20Project/yolo26_traffic.gif" width="50%" alt="Traffic Analysis"/>
+      <br />
+      <b>Traffic Analysis</b>
+      <br />
+      <sub>Comprehensive traffic patterns and flow monitoring</sub>
+    </td>
+  </tr>
+</table>
+
 <details>
 <summary><b>🔍 Technical Details & Features</b></summary>
 <br>
